@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Page &amp; Support — Arkhold (com.arkhold.yanio)</title>
+  <meta name="description" content="Official project page, support, FAQ, and developer information for Arkhold (com.arkhold.yanio) on Android." />
+  <link rel="icon" type="image/png" href="assets/app_icon_512x512.png" />
+  <style>
+    :root {
+      --bg-deep: #070b16;
+      --bg-mid: #0d1528;
+      --card: #131c2e;
+      --panel-inset: #0b1120;
+      --border: #2a3954;
+      --border-dim: #223047;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --cyan-bright: #67e8f9;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --lime: #a3e635;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(56, 189, 248, 0.15), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 85% 30%, rgba(245, 158, 11, 0.08), transparent 65%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 50%, #060a14 100%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Shared Sticky Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 16, 30, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none !important;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--cyan);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-title {
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.14em;
+      color: #f8fafc;
+    }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+      transition: color 0.15s ease;
+    }
+    nav a:hover,
+    nav a.active {
+      color: var(--cyan-bright);
+      text-decoration: none;
+    }
+
+    .hazard-bar {
+      height: 7px;
+      width: 100%;
+      border-radius: 3px;
+      border: 1px solid #060911;
+      margin-bottom: 18px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--amber) 0px,
+        var(--amber) 9px,
+        #111827 9px,
+        #111827 18px
+      );
+    }
+
+    .page-wrap {
+      padding: 32px 16px 56px;
+    }
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .panel {
+      background: linear-gradient(180deg, rgba(28, 39, 58, 0.92), rgba(16, 23, 38, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: var(--mono);
+      font-size: clamp(24px, 4vw, 32px);
+      letter-spacing: 0.06em;
+      color: #f8fafc;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-family: var(--mono);
+      font-size: 18px;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+    }
+    p, li {
+      color: var(--text);
+      font-size: 15px;
+    }
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    code {
+      color: var(--amber-bright);
+      background: var(--panel-inset);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .grid-2 .panel {
+      margin-bottom: 0;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border-radius: 6px;
+      border: 1.5px solid transparent;
+      text-decoration: none !important;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    .btn-amber {
+      background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+      border-color: #fde68a;
+      color: #fffbeb;
+    }
+    .btn-cyan {
+      background: linear-gradient(180deg, #22b8cf 0%, #0e647c 100%);
+      border-color: #7dd3fc;
+      color: #f0fdff;
+    }
+    .btn-steel {
+      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+      border-color: #64748b;
+      color: #e2e8f0;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--panel-inset);
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .faq-q {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--amber-bright);
+      margin-bottom: 6px;
+    }
+    .faq-a {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    .banner-thumb {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-top: 16px;
+    }
+
+    footer {
+      max-width: 880px;
+      margin: 8px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-inner { flex-direction: column; align-items: flex-start; }
+      .panel { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/app_icon_512x512.png" alt="Arkhold app icon" />
+        <span class="brand-text">
+          <span class="brand-title">ARKHOLD</span>
+          <span class="brand-sub">ARK MERIDIAN // COM.ARKHOLD.YANIO</span>
+        </span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#screenshots">Screenshots</a>
+        <a href="index.html#codex">Codex</a>
+        <a href="privacy_policy.html">Privacy</a>
+        <a href="support.html" class="active" aria-current="page">Project Page</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <main>
+      <section class="panel">
+        <div class="hazard-bar"></div>
+        <div class="kicker">ARKHOLD // INDEPENDENT PROJECT PAGE</div>
+        <h1>ABOUT THE PROJECT &amp; SUPPORT</h1>
+        <p>
+          <strong>Arkhold</strong> (<code>com.arkhold.yanio</code>) is independently built and maintained by <strong>Yanio</strong> in spare time and is free to play — 100% offline, with zero ads, zero trackers, and zero paywalls.
+        </p>
+        <p>
+          Thank you for flying aboard <strong>ARK Meridian</strong>. Whether you want to report a bug, suggest a new turret evolution, or share feedback after clearing Wave 30, you can reach the project directly below.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-amber" href="https://play.google.com/store/apps/details?id=com.arkhold.yanio" target="_blank" rel="noopener">
+            ▶ Rate on Google Play
+          </a>
+          <a class="btn btn-cyan" href="mailto:yanio.dev@gmail.com?subject=Arkhold%20Feedback%20%2F%20Support">
+            ✉ Contact Developer
+          </a>
+          <a class="btn btn-steel" href="index.html">
+            ◀ Game Overview
+          </a>
+        </div>
+        <img class="banner-thumb" src="assets/feature_graphic_1024x500.png" alt="ARK Meridian defending its bow against the Alien Collective" />
+      </section>
+
+      <div class="grid-2">
+        <section class="panel">
+          <div class="kicker">FEEDBACK &amp; BUG REPORTS</div>
+          <h2>CONTACT SUPPORT</h2>
+          <p>
+            Found a balance issue, visual glitch, or device layout snag? Send an email directly to
+            <a href="mailto:yanio.dev@gmail.com">yanio.dev@gmail.com</a>.
+          </p>
+          <p>Helpful details to include:</p>
+          <ul>
+            <li>Your Android device model and OS version</li>
+            <li>Arkhold app version (shown in <strong>Codex → About</strong>)</li>
+            <li>Wave number, difficulty, and what happened right before the issue</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <div class="kicker">COMMUNITY</div>
+          <h2>SUPPORT ONGOING DEVELOPMENT</h2>
+          <p>
+            Because Arkhold is an independent, ad-free project, community word-of-mouth makes a huge difference:
+          </p>
+          <ul>
+            <li>Leave an honest rating or review on <a href="https://play.google.com/store/apps/details?id=com.arkhold.yanio" target="_blank" rel="noopener">Google Play</a>.</li>
+            <li>Share <a href="index.html">Arkhold</a> with friends who enjoy offline sci-fi tower defense &amp; roguelites.</li>
+            <li>Email balance notes, feature ideas, or bug reports to help shape upcoming updates.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="panel" id="faq">
+        <div class="kicker">FREQUENTLY ASKED QUESTIONS</div>
+        <h2>TROUBLESHOOTING &amp; GAMEPLAY FAQ</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q">Does Arkhold require an internet connection?</div>
+            <p class="faq-a">No. Arkhold runs 100% offline with all progress saved locally on your device. See our <a href="privacy_policy.html">Privacy Policy</a> for full details.</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">How do I unlock Veteran Mode and Endless Mode?</div>
+            <p class="faq-a">Clear all 30 waves on Standard difficulty once to unlock both <strong>Veteran Mode</strong> (higher enemy pressure + bonus Data Cores) and <strong>Endless Mode</strong> (continue past Wave 30).</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Can I respec Colony Hangar upgrades or start completely fresh?</div>
+            <p class="faq-a">Yes. Inside the <strong>Colony Hangar</strong> you can reset permanent upgrades and refund spent Data Cores at any time. To wipe all progression back to a fresh profile (while keeping your audio/haptics settings), use <strong>Reset All</strong> on the Title Screen.</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">How do Fighter Wing tactics work?</div>
+            <p class="faq-a">Tap the tactic button in the Fighter Bay or live Combat HUD to cycle between <strong>Aggressive</strong> (full intercept), <strong>Defensive</strong> (guards a 180m perimeter ahead of the bow), and <strong>Responsive</strong> (counter-attacks enemies once fired upon).</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>&copy; 2026 Yanio — Arkhold (<code>com.arkhold.yanio</code>)</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy_policy.html">Privacy Policy</a>
+        <a href="https://play.google.com/store/apps/details?id=com.arkhold.yanio" target="_blank" rel="noopener">Google Play</a>
+        <a href="mailto:yanio.dev@gmail.com">yanio.dev@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
