@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arkhold — Modular Roguelite Space Defense for Android</title>
-  <meta name="description" content="Defend ARK Meridian's 10 bow hardpoints across 30 escalating waves against the Alien Collective. 20 turret evolutions, persistent Fighter Wing, branching Sector Jumps, 100% offline with zero ads." />
+  <meta name="description" content="Defend ARK Meridian's 11 bow hardpoints across 30 escalating waves against the Alien Collective. Dedicated Central Drone Bay (D1), 26 unique evolutions, banking Fighter Wing with live Hangar HUD, 5 illustrated space vistas, 100% offline with zero ads." />
   <link rel="icon" type="image/png" href="assets/app_icon_512x512.png" />
   <meta property="og:title" content="Arkhold — Modular Roguelite Space Defense" />
-  <meta property="og:description" content="Hold the 10 bow hardpoints of ARK Meridian across 30 waves. 20 unique turret evolutions, Fighter Wing tactics & specials, branching Sector Jumps, 100% offline." />
+  <meta property="og:description" content="Hold ARK Meridian's 11 bow hardpoints across 30 waves. Dedicated Central Drone Bay (D1), 26 unique evolutions, banking Fighter Wing, 5 studio space vistas, 100% offline." />
   <meta property="og:image" content="https://yaniodev.github.io/Arkhold/assets/feature_graphic_1024x500.png" />
   <meta property="og:type" content="website" />
   <style>
@@ -469,7 +469,50 @@
     .tier-l { color: var(--cyan-bright); }
     .tier-m { color: var(--amber-bright); }
     .tier-s { color: var(--lime); }
+    .tier-d { color: #2dd4bf; }
+    .tier-v { color: #a78bfa; }
     .tier-r { color: #f87171; }
+    .vistas-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .vista-card {
+      background: var(--panel-inset);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .vista-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+    .vista-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .vista-label {
+      padding: 7px 9px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      background: #0e1525;
+      border-top: 1px solid var(--border-dim);
+    }
+    .vista-sub {
+      display: block;
+      font-weight: 600;
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
     .dossier-item p {
       margin: 0 0 6px;
       font-size: 13px;
@@ -594,10 +637,11 @@
     @media (max-width: 900px) {
       .hero-grid, .split-grid { grid-template-columns: 1fr; }
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .vistas-grid { grid-template-columns: repeat(2, 1fr); }
       .shot-card, .shot-card.featured { grid-column: span 3; }
     }
     @media (max-width: 640px) {
-      .feature-grid, .dossier-grid { grid-template-columns: 1fr; }
+      .feature-grid, .dossier-grid, .vistas-grid { grid-template-columns: 1fr; }
       .shot-card, .shot-card.featured { grid-column: span 6; }
       .nav-inner { flex-direction: column; align-items: flex-start; }
       .hero-card { padding: 18px; }
@@ -637,11 +681,12 @@
             <div class="kicker">YEAR 2184 // HI-BIT ROGUELITE SPACE DEFENSE</div>
             <h1>ARKHOLD</h1>
             <p class="hero-lead">
-              Population ship <strong>ARK Meridian</strong> carries 50,000 human explorers beyond charted space — trapped inside an Alien Collective interdiction net. Arm 10 modular bow hardpoints, launch persistent Fighter squadrons, chart branching Sector Jumps, and hold the line across 30 escalating waves to purge Earth's origin trail.
+              Population ship <strong>ARK Meridian</strong> carries 50,000 human explorers beyond charted space — trapped inside an Alien Collective interdiction net. Arm 11 modular bow hardpoints (including a dedicated Central Drone Bay), launch banking Fighter squadrons, chart branching Sector Jumps across 5 deep-space vistas, and hold the line for 30 escalating waves.
             </p>
             <div class="pill-row">
-              <span class="pill cyan">10 HARDPOINTS · 20 EVOLUTIONS</span>
-              <span class="pill">30-WAVE CAMPAIGN + ENDLESS</span>
+              <span class="pill cyan">11 HARDPOINTS · 26 EVOLUTIONS</span>
+              <span class="pill">CENTRAL DRONE BAY (D1)</span>
+              <span class="pill">5 STUDIO SPACE VISTAS</span>
               <span class="pill lime">100% OFFLINE · ZERO ADS</span>
             </div>
             <div class="cta-row">
@@ -676,38 +721,38 @@
       <div class="feature-grid">
         <article class="card">
           <span class="card-tag">01 // STAGED BOW &amp; POWER GRID</span>
-          <h3>Sealed Bulkheads &amp; Reactor MW</h3>
-          <p>Launch with 4 open bow sockets and 10 MW of Tokamak power. Cut open 6 armored bulkheads with Scrap or Boss Milestones, expand your Reactor Grid, or slot Overclock Cores for bonus MW and fire-rate auras.</p>
+          <h3>Bulkheads, Reactor MW &amp; Hull Wear</h3>
+          <p>Launch with 5 open sockets (including Central Drone Bay <strong>D1</strong>) and 10 MW of Tokamak power. Cut open 6 sealed bulkheads, link Overclock power conduits, and watch progressive hull scorch, plasma vents &amp; localized Aegis hex-shield ripples react live to combat.</p>
         </article>
 
         <article class="card">
           <span class="card-tag amber">02 // TIER 1→4 → SPECIALIZATION</span>
-          <h3>20 Unique Turret Evolutions</h3>
-          <p>Level every weapon across 3 standard tiers to Tier 4, then branch into 1 of 2 bespoke evolutions — each with custom turret art and distinct combat VFX like Antimatter shells, Stasis arcs, and Gauss volleys.</p>
+          <h3>26 Unique Evolutions &amp; Tier Trim</h3>
+          <p>Upgrade every structure across 3 visual tiers to Tier 4 (with glowing barrel trim &amp; golden ready-collars), then branch into 1 of 2 bespoke evolutions — 26 custom sprites and signature combat VFX across all 13 structures.</p>
         </article>
 
         <article class="card">
-          <span class="card-tag lime">03 // AUTONOMOUS ESCORT WING</span>
-          <h3>Fighter Bay, Tactics &amp; Specials</h3>
-          <p>Deploy up to 6 persistent Viper, Prism Lance, and Valkyrie craft. Switch tactics live between <strong>Aggressive</strong>, <strong>Defensive</strong> (180m bow perimeter), and <strong>Responsive</strong>, and level classes to Mk-III Specials.</p>
+          <span class="card-tag lime">03 // DRONE BAY D1 &amp; FIGHTER WING</span>
+          <h3>Banking Fighters &amp; Micro-Drones</h3>
+          <p>Build <strong>Swarm</strong>, <strong>Seeker</strong>, or <strong>Carrier Support</strong> drone factories on <strong>D1</strong> from Wave 1, plus launch up to 6 persistent banking Viper, Prism Lance &amp; Valkyrie fighters with curved contrails, a live <strong>Fighter Hangar HP strip</strong>, color-coded Tactics, and Mk-III Specials.</p>
         </article>
 
         <article class="card">
-          <span class="card-tag">04 // DYNAMIC STAR CHART</span>
-          <h3>Branching 3-Wave Sector Jumps</h3>
-          <p>Every 3 waves, plot your next jump between 2 high-stakes star sectors — trading hazards like Ionized Nebulae or Solar Coronas for free bulkheads, reactor power, fighters, scrap hauls, and bonus Cores.</p>
+          <span class="card-tag">04 // 5 STUDIO SPACE VISTAS</span>
+          <h3>Sector Jumps &amp; FTL Warp Streaks</h3>
+          <p>Every 3 waves, plot your jump across 8 branching sectors with hyperspace <strong>FTL warp streaks</strong> and smooth crossfades across 5 illustrated deep-space vistas, 3-depth twinkling starfields, and sunlit polygonal asteroid belts.</p>
         </article>
 
         <article class="card">
-          <span class="card-tag amber">05 // BOSS RELICS &amp; REFINERY</span>
+          <span class="card-tag amber">05 // LAYERED VFX &amp; BOSS WARPS</span>
           <h3>30 Waves, Veteran &amp; Endless</h3>
-          <p>Defeat 5 escalating Boss gauntlets for run-defining Legendary Relics, adapt to telegraphed Collective Escalations, refine surplus Scrap into permanent Hangar Data Cores, and unlock Veteran &amp; Endless modes.</p>
+          <p>Face Bosses emerging from slipspace warp-tears and dying in 4-stage chain detonations, read glowing ranged wind-up telegraphs, collect arcing Scrap sparks, draft Legendary Relics, refine Scrap into Data Cores, and unlock Veteran &amp; Endless.</p>
         </article>
 
         <article class="card">
-          <span class="card-tag lime">06 // CINEMATIC &amp; CODEX</span>
+          <span class="card-tag lime">06 // CINEMATIC, LIVE TITLE &amp; CODEX</span>
           <h3>Animated Intro &amp; Full Wiki</h3>
-          <p>Includes a 720p animated graphic-novel opening cinematic with synchronized soundtrack, 4 Ship Doctrines, 12 Command Commendations, and an in-game Meridian Codex covering every weapon, fighter, and hostile.</p>
+          <p>Features a 720p animated graphic-novel opening cinematic with synchronized soundtrack, a live animated Title Screen with cruising ARK Meridian &amp; patrolling escorts, 4 Ship Doctrines, 12 Commendations, and a complete Meridian Codex.</p>
         </article>
       </div>
     </section>
@@ -740,10 +785,10 @@
         </figure>
 
         <figure class="shot-card" data-index="2" style="margin:0;">
-          <img src="assets/screenshots/03_modular_hardpoints_1920x1080.png" alt="Modular 10-hardpoint Retrofit Dock" loading="lazy" />
+          <img src="assets/screenshots/03_modular_hardpoints_1920x1080.png" alt="Modular 11-hardpoint Retrofit Dock" loading="lazy" />
           <figcaption class="shot-meta">
             <div class="shot-title">03 · MODULAR RETROFIT DOCK</div>
-            <div class="shot-desc">Unseal bulkheads, manage Reactor MW, evolve turrets, and launch fighters.</div>
+            <div class="shot-desc">Unseal bulkheads, arm Central Drone Bay D1, manage Reactor MW, evolve turrets, and launch fighters.</div>
           </figcaption>
         </figure>
 
@@ -763,6 +808,53 @@
           </figcaption>
         </figure>
       </div>
+
+      <!-- 5 Illustrated Deep-Space Sector Vistas (v1.0.9) -->
+      <div class="section-head" style="margin-top: 28px;">
+        <div>
+          <div class="kicker">DYNAMIC SECTOR ENVIRONMENTS // NEW IN v1.0.9</div>
+          <h2 style="font-size: 20px;">5 ILLUSTRATED DEEP-SPACE VISTAS</h2>
+        </div>
+        <span class="section-note">Panoramic parallax drift &amp; smooth FTL jump crossfades</span>
+      </div>
+
+      <div class="vistas-grid">
+        <figure class="shot-card vista-card" data-index="5" style="margin:0; grid-column: auto;">
+          <img src="assets/backdrops/bg_deep_frontier.jpg" alt="Deep Frontier space backdrop with ringed gas giant and spiral galaxy" loading="lazy" />
+          <figcaption class="vista-label">
+            <span class="shot-title">DEEP FRONTIER</span>
+            <span class="shot-desc vista-sub">Title · Waves 1–3 · Shortcut</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card vista-card" data-index="6" style="margin:0; grid-column: auto;">
+          <img src="assets/backdrops/bg_orbital_frontier.jpg" alt="Orbital Frontier twilight ocean planet and drydock rings" loading="lazy" />
+          <figcaption class="vista-label">
+            <span class="shot-title">ORBITAL FRONTIER</span>
+            <span class="shot-desc vista-sub">Drydock · Distress Beacon</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card vista-card" data-index="7" style="margin:0; grid-column: auto;">
+          <img src="assets/backdrops/bg_ionized_nebula.jpg" alt="Ionized Storm Nebula with cobalt clouds, lightning and ice moon" loading="lazy" />
+          <figcaption class="vista-label">
+            <span class="shot-title">IONIZED NEBULA</span>
+            <span class="shot-desc vista-sub">Storm Nebula · Cryo Void</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card vista-card" data-index="8" style="margin:0; grid-column: auto;">
+          <img src="assets/backdrops/bg_salvage_graveyard.jpg" alt="Salvage Graveyard ruined dreadnoughts and asteroid belts" loading="lazy" />
+          <figcaption class="vista-label">
+            <span class="shot-title">SALVAGE GRAVEYARD</span>
+            <span class="shot-desc vista-sub">Graveyard · Derelict Arsenal</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card vista-card" data-index="9" style="margin:0; grid-column: auto;">
+          <img src="assets/backdrops/bg_thermal_corona.jpg" alt="Thermal Corona blazing solar flare and cosmic dust pillars" loading="lazy" />
+          <figcaption class="vista-label">
+            <span class="shot-title">THERMAL CORONA</span>
+            <span class="shot-desc vista-sub">Solar Flare · Final Approach</span>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- INTERACTIVE MERIDIAN CODEX PREVIEW -->
@@ -770,14 +862,15 @@
       <div class="section-head">
         <div>
           <div class="kicker">MERIDIAN CODEX // FIELD DOSSIER</div>
-          <h2>ARSENAL, SQUADRONS &amp; HOSTILES</h2>
+          <h2>ARSENAL, DRONES, SQUADRONS &amp; HOSTILES</h2>
         </div>
-        <span class="section-note">All 10 structures · 20 evolutions · 3 fighter classes · 8 Collective foes</span>
+        <span class="section-note">13 structures · 26 evolutions · Central Drone Bay D1 · 3 fighter classes · 8 Collective foes</span>
       </div>
 
       <div class="codex-shell">
         <div class="tab-bar" role="tablist">
           <button class="tab-btn active" role="tab" aria-selected="true" data-tab="weapons">Bow Hardpoints (10)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="drones">Central Drone Bay D1 (3)</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="fighters">Fighter Wing &amp; Tactics (3)</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="enemies">Collective Hostiles (8)</button>
         </div>
@@ -838,28 +931,53 @@
           </div>
         </div>
 
-        <!-- TAB 2: FIGHTERS -->
+        <!-- TAB 2: CENTRAL DRONE BAY (D1) -->
+        <div class="tab-panel" id="tab-drones">
+          <div class="dossier-grid">
+            <div class="dossier-item">
+              <div class="dossier-top"><span class="dossier-name">SWARM INTERCEPTOR FOUNDRY</span><span class="tier-badge tier-d">DRONE BAY D1 · 145 SCRAP · 2 MW</span></div>
+              <p>Unlocked from Wave 1. Continuously prints agile banking cyan delta gun-drones (up to 5 at T4) that weave around hostiles and soak flak.</p>
+              <div class="evo-line">EVO: <span>Swarm Hive</span> (+3 cap, +35% speed, twin launch) · <span>Arc Lancers</span> (1.75× shield beams, +45% HP)</div>
+            </div>
+            <div class="dossier-item">
+              <div class="dossier-top"><span class="dossier-name">KAMIKAZE SEEKER PRINTER</span><span class="tier-badge tier-m">DRONE BAY D1 · 155 SCRAP · 2 MW</span></div>
+              <p>Unlocked from Wave 1. Prints fast homing explosive micro-drones that bank sharply into targets and detonate in fiery plasma splash blasts.</p>
+              <div class="evo-line">EVO: <span>Thermobaric Seekers</span> (+50% blast, heavy burn, +35% Boss DMG) · <span>Swarm Warheads</span> (twin print, micro-shrapnel)</div>
+            </div>
+            <div class="dossier-item">
+              <div class="dossier-top"><span class="dossier-name">CARRIER SUPPORT FOUNDRY</span><span class="tier-badge tier-d">DRONE BAY D1 · 140 SCRAP · 2 MW</span></div>
+              <p>Unlocked from Wave 1. Launches hexagonal escort drones that fire defense pulses &amp; beam mid-wave nanite repairs to damaged Fighters and ARK's Shields.</p>
+              <div class="evo-line">EVO: <span>Aegis Repair Web</span> (+65% heal &amp; shield regen, pulse rings) · <span>Tactical Relay</span> (+20% mark DMG, +25% ROF)</div>
+            </div>
+            <div class="dossier-item">
+              <div class="dossier-top"><span class="dossier-name">AUTOMATED CARRIER SYNERGY</span><span class="tier-badge tier-s">STARTS UNSEALED</span></div>
+              <p>Mounted on ARK Meridian's central spine socket <strong>D1</strong>. Micro-drones auto-rebuild when destroyed mid-wave, accelerate under Overclock &amp; Overdrive, swarm Focus-Fire locks, and retract cleanly between waves.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: FIGHTERS -->
         <div class="tab-panel" id="tab-fighters">
           <div class="dossier-grid">
             <div class="dossier-item">
               <div class="dossier-top"><span class="dossier-name">VIPER MK-I (STANDARD)</span><span class="tier-badge tier-l">INTERCEPTOR · 65 SCRAP</span></div>
-              <p>Agile twin-cannon interceptor weaving through enemy packs. Scales across Mk-I, Mk-II, and Mk-III.</p>
-              <div class="evo-line">★ MK-III SPECIAL: <span>Evasive Barrage</span> — 35% dodge vs flak/shots &amp; 4-bolt ace volleys</div>
+              <p>Agile cyan twin-cannon interceptor banking through enemy packs with curved contrails. Scales across Mk-I, Mk-II, and Mk-III.</p>
+              <div class="evo-line">★ MK-III SPECIAL: <span>Evasive Barrage</span> — 35% dodge with holographic ghosts &amp; 4-bolt ace volleys</div>
             </div>
             <div class="dossier-item">
-              <div class="dossier-top"><span class="dossier-name">PRISM LANCE (LASER)</span><span class="tier-badge tier-l">SHIELD BREAKER · 105 SCRAP</span></div>
-              <p>Precision escort firing instant cyan beam lances dealing 1.85× damage to Collective shields.</p>
+              <div class="dossier-top"><span class="dossier-name">PRISM LANCE (LASER)</span><span class="tier-badge tier-v">SHIELD BREAKER · 105 SCRAP</span></div>
+              <p>Violet-accented precision escort firing instant beam lances dealing 1.85× damage to Collective shields.</p>
               <div class="evo-line">★ MK-III SPECIAL: <span>Prism Refraction</span> — refracts to 2 extra foes &amp; stuns shielded drones</div>
             </div>
             <div class="dossier-item">
               <div class="dossier-top"><span class="dossier-name">VALKYRIE (HEAVY BOMBER)</span><span class="tier-badge tier-m">TORPEDO STRIKE · 145 SCRAP</span></div>
-              <p>Armored twin-boom strike bomber launching heavy splash plasma-torpedo runs on Bosses &amp; packs.</p>
-              <div class="evo-line">★ MK-III SPECIAL: <span>Cluster Payload</span> — +35% blast, +30% Boss DMG &amp; 3 secondary cluster bombs</div>
+              <p>Amber-accented twin-boom strike bomber launching heavy splash plasma-torpedo runs on Bosses &amp; packs.</p>
+              <div class="evo-line">★ MK-III SPECIAL: <span>Cluster Payload</span> — +35% blast, +30% Boss DMG &amp; 3 arcing cluster bombs</div>
             </div>
             <div class="dossier-item">
-              <div class="dossier-top"><span class="dossier-name">LIVE SQUADRON TACTICS</span><span class="tier-badge tier-s">SWITCH ANYTIME</span></div>
-              <p>Command your Fighter Wing from the Dock or mid-battle with one tap:</p>
-              <div class="evo-line"><span>AGGRESSIVE</span> (full attack) · <span>DEFENSIVE</span> (180m bow perimeter) · <span>RESPONSIVE</span> (counter-attack on fire)</div>
+              <div class="dossier-top"><span class="dossier-name">LIVE HANGAR STRIP &amp; TACTICS</span><span class="tier-badge tier-s">SWITCH ANYTIME</span></div>
+              <p>Monitor every pilot's live HP in the bottom-left <strong>Fighter Hangar</strong> strip and switch color-coded tactics mid-battle:</p>
+              <div class="evo-line"><span>AGGRESSIVE</span> (amber, full attack) · <span>DEFENSIVE</span> (cyan, 180m bow perimeter) · <span>RESPONSIVE</span> (lime, counter-attack on fire)</div>
             </div>
           </div>
         </div>
@@ -907,6 +1025,7 @@
           <h3>APP SPECIFICATIONS</h3>
           <ul class="spec-list">
             <li><span class="k">Package ID</span><span class="v">com.arkhold.yanio</span></li>
+            <li><span class="k">Current Release</span><span class="v">v1.0.9 (Build 10)</span></li>
             <li><span class="k">Platform</span><span class="v">Android 8.0+ (Landscape)</span></li>
             <li><span class="k">Play Mode</span><span class="v">100% Offline Single-Player</span></li>
             <li><span class="k">Ads / Trackers</span><span class="v">None (Zero Data Collected)</span></li>
